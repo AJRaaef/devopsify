@@ -12,3 +12,7 @@ __pycache__/
 # System files
 .DS_Store
 .env.docker
+
+
+.env.docker.db
+.env.docker.api

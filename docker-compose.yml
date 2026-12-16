@@ -4,7 +4,7 @@ services:
     container_name: devopsify-db
     restart: always
     env_file:
-      - .env.docker
+      - .env.docker.db
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -18,12 +18,21 @@ services:
     container_name: devopsify-api
     restart: always
     env_file:
-      - .env.docker
+      - .env.docker.api
     ports:
       - "8002:8000"
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
 
 volumes:
   mysql_data:
+
+
