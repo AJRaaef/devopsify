@@ -1,0 +1,18 @@
+
+name: DevOpsify CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy DevOpsify
+        run: |
+          cd /home/devops/devopsify
+          git pull origin main
+          docker build -t devopsify-api .
+          docker compose up -d api
