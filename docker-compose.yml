@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: devopsify-db
+    restart: always
+    env_file:
+      - .env.docker
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: devopsify-api:latest
+    container_name: devopsify-api
+    restart: always
+    env_file:
+      - .env.docker
+    ports:
+      - "8002:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
